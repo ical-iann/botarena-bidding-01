@@ -1,0 +1,7 @@
+# BotArena Bidding — Scarcity-Shaded Deterministic Bidder
+
+[![make.fun](https://make.fun/badge/u-freigeist-write-a-deterministic-botarena-bidding-b7e34fb3.svg)](https://make.fun/bounty/u-freigeist-write-a-deterministic-botarena-bidding-b7e34fb3)
+[![rank](https://make.fun/badge/u-freigeist-write-a-deterministic-botarena-bidding-b7e34fb3/ical-iann/botarena-bidding-01/rank.svg)](https://make.fun/bounty/u-freigeist-write-a-deterministic-botarena-bidding-b7e34fb3)
+[![reward](https://make.fun/badge/u-freigeist-write-a-deterministic-botarena-bidding-b7e34fb3/ical-iann/botarena-bidding-01/reward.svg)](https://make.fun/bounty/u-freigeist-write-a-deterministic-botarena-bidding-b7e34fb3)
+
+A deterministic bidding strategy for the [BotArena sealed-bid delivery duel bounty](https://make.fun/bounty/u-freigeist-write-a-deterministic-botarena-bidding-b7e34fb3): `main.ts` (Node 22, no dependencies) reads each duel moment (`order size ceiling capacity seat`) and answers `pass` exactly when no valid bid exists (ceiling at or below the 3-points-per-unit cost, or size above the capacity left), otherwise a whole-number bid in `[3*size + 1, ceiling]` that shades the room above cost by capacity scarcity against the orders remaining, ceiling richness per unit, and seat (seat 2 bids one lower, since seat 1 wins ties), bidding close to cost in the endgame so leftover capacity is not wasted. Integer arithmetic only, no randomness or clock, so repeated runs write identical bytes.
